@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUYU Essence | Dubai Colognes</title>
+
+  <!-- FONT AWESOME ICONS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #1c1c1c;
+      --accent: #01010f;
+      --soft: #f7f7f7;
+      --text: #333;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Helvetica Neue', Arial, sans-serif; }
+    body { background: var(--soft); color: var(--text); line-height: 1.6; }
+
+    /* HEADER */
+    header { background: var(--white); border-bottom: 1px solid #ddd; padding: 18px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    header h1 { font-size: 22px; letter-spacing: 2px; color: var(--primary); }
+    nav a { margin-left: 20px; text-decoration: none; color: var(--primary); font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+    nav a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero { padding: 120px 20px; text-align: center; color: white; background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url("https://images.unsplash.com/photo-1615634260167-c8cdede054de"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+    .hero h2 { font-size: 46px; margin-bottom: 15px; letter-spacing: 1px; }
+    .hero p { max-width: 650px; margin: 0 auto 30px; font-size: 18px; color: #f1f1f1; }
+    .hero button { background: var(--white); color: var(--primary); border: none; padding: 14px 40px; border-radius: 30px; cursor: pointer; font-size: 15px; font-weight: bold; }
+    .hero button:hover { background: #eaeaea; }
+
+    /* PRODUCTS */
+    .products { padding: 60px 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 35px; }
+    .product { background: var(--white); border-radius: 20px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+    .image-box { overflow: hidden; border-radius: 16px; margin-bottom: 15px; }
+    .image-box img { width: 100%; transition: transform 0.4s ease; }
+    .image-box:hover img { transform: scale(1.15); }
+    .product h3 { margin-bottom: 6px; font-size: 18px; }
+    .desc { font-size: 14px; color: #666; margin-bottom: 8px; }
+    .notes { font-size: 13px; margin-bottom: 10px; }
+    .price { font-weight: bold; margin-bottom: 10px; }
+    .product select, .product input, .product button { width: 100%; padding: 10px; margin-top: 8px; border-radius: 25px; border: 1px solid #ccc; }
+    .product button { background: var(--accent); color: var(--white); border: none; cursor: pointer; }
+
+    /* CART */
+    .cart { background: var(--white); margin: 40px 30px; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+    .checkout { background: var(--primary); color: var(--white); border: none; padding: 12px 30px; border-radius: 30px; cursor: pointer; }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 40px 20px; font-size: 14px; color: #666; background: #fff; }
+    footer ul { list-style: none; margin: 15px 0; padding: 0; }
+    footer li { margin: 8px 0; }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) { .hero h2 { font-size: 32px; } }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>GUYU ESSENCE</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#products">Fragrances</a>
+    <a href="#cart"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+    <a href="#contact"><i class="fa-solid fa-phone"></i> Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Pure Arabian Luxury</h2>
+  <p>Experience authentic Dubai colognes crafted with oud, amber, musk and rare oriental oils.</p>
+  <button onclick="document.getElementById('products').scrollIntoView()">View Collection</button>
+</section>
+
+<section class="products" id="products">
+
+  <article class="product">
+    <div class="image-box">
+      <img src="IMPERIAL.JPG" alt="Imperial Oud">
+    </div>
+    <h3>Imperial Oud</h3>
+    <p class="desc">Deep, smoky oud blended with warm amber.</p>
+    <p class="notes"><strong>Notes:</strong> Oud • Amber • Leather</p>
+    <p class="price">R1,350</p>
+    <select>
+      <option>50ml</option>
+      <option>100ml</option>
+    </select>
+    <input type="number" min="1" value="1" title="Quantity">
+    <button onclick="addToCartWithQuantity(this,'Imperial Oud',1350)">Add to Cart</button>
+  </article>
+
+  <article class="product">
+    <div class="image-box">
+      <img src="ROYAL.JPG" alt="White Musk Royale">
+    </div>
+    <h3>White Musk Royale</h3>
+    <p class="desc">Soft, clean musk with a luxurious oriental finish.</p>
+    <p class="notes"><strong>Notes:</strong> White Musk • Rose • Vanilla</p>
+    <p class="price">R1,050</p>
+    <select>
+      <option>50ml</option>
+      <option>100ml</option>
+    </select>
+    <input type="number" min="1" value="1" title="Quantity">
+    <button onclick="addToCartWithQuantity(this,'White Musk Royale',1050)">Add to Cart</button>
+  </article>
+
+  <article class="product">
+    <div class="image-box">
+      <img src="OUD.WEBP" alt="Oud Al Layle" width="200" height="100">
+    </div>
+    <h3>Oud Al Layle</h3>
+    <p class="desc">Deep, wood oud blended with cold amber.</p>
+    <p class="notes"><strong>Notes:</strong> Oud • Cold • Wood</p>
+    <p class="price">R1,000</p>
+    <select>
+      <option>50ml</option>
+      <option>100ml</option>
+    </select>
+    <input type="number" min="1" value="1" title="Quantity">
+    <button onclick="addToCartWithQuantity(this,'Oud Al Layle',1000)">Add to Cart</button>
+  </article>
+
+</section>
+
+<section class="cart" id="cart">
+  <h2>Your Cart</h2>
+  <ul id="cartItems"></ul>
+  <p><strong>Total: R<span id="total">0</span></strong></p>
+  <button class="checkout">Checkout</button>
+</section>
+
+<footer id="contact">
+  <h3>Contact Us</h3>
+  <ul>
+    <li><i class="fa-solid fa-phone"></i> <a href="tel:0736907246">073 690 7246</a></li>
+    <li><i class="fa-solid fa-envelope"></i> <a href="mailto:illyrabmaluleke@gmail.com">illyrabmaluleke@gmail.com</a></li>
+    <li><i class="fa-brands fa-instagram"></i> <a href="https://instagram.com/illyram_maluleke" target="_blank">@illyram_maluleke</a></li>
+    <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/27607379928" target="_blank">+27 60 737 9928</a></li>
+  </ul>
+  <p>&copy; 2026 GUYU Essence – Dubai Colognes</p>
+</footer>
+
+<script>
+let cart = {};
+
+function addToCartWithQuantity(button, product, basePrice) {
+  const size = button.previousElementSibling.previousElementSibling.value;
+  const quantityInput = button.previousElementSibling;
+  const quantity = parseInt(quantityInput.value) || 1;
+
+  const key = `${product} (${size})`;
+  const itemPrice = size === "100ml" ? basePrice + 300 : basePrice;
+  const totalPrice = itemPrice * quantity;
+
+  if (cart[key]) {
+    cart[key].quantity += quantity;
+    cart[key].price += totalPrice;
+  } else {
+    cart[key] = { price: totalPrice, quantity: quantity };
+  }
+
+  updateCartUI();
+}
+
+function removeFromCart(key) {
+  delete cart[key];
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const cartItems = document.getElementById('cartItems');
+  cartItems.innerHTML = '';
+  let total = 0;
+
+  for (const key in cart) {
+    const item = cart[key];
+    total += item.price;
+
+    const li = document.createElement('li');
+    li.innerHTML = `
+      ${key} x ${item.quantity} - R${item.price}
+      <button style="margin-left:10px; cursor:pointer;">Remove</button>
+    `;
+    li.querySelector('button').onclick = () => removeFromCart(key);
+    cartItems.appendChild(li);
+  }
+
+  document.getElementById('total').textContent = total;
+}
+</script>
+
+</body>
+</html>
